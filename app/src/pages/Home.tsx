@@ -1,15 +1,93 @@
 import { Link } from 'react-router';
-import { ArrowUpRight, Users, Megaphone, CalendarDays, Check } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Users, Megaphone, CalendarDays } from 'lucide-react';
 import { Photo, Button, CTA, FAQ } from '../components/SiteSections';
 import { services } from '../content/services';
+import { projects } from '../data/projects';
+
 const icons = [Users, Megaphone, CalendarDays];
+const serviceCopy = {
+  hr: 'Recruit for a key role, improve onboarding or build better day-to-day people processes.',
+  communication: 'Plan a campaign, tell a story on film or explain a complex topic in plain language.',
+  events: 'Plan a conference, launch or gala, from the programme to production on the day.',
+};
+const featuredIds = ['rssb-social-security', 'bralirwa-beyond-stage', 'women-leadership'];
+const featured = featuredIds.flatMap(id => projects.filter(project => project.id === id));
+
 export default function Home() {
-    return <>
-    <section className="win-home-hero"><Photo name="collaboration" alt="Illustrative team collaborating on a business strategy in a contemporary office" className="win-cover" priority/><div className="win-hero-overlay"/><div className="win-container win-home-content"><p className="win-eyebrow">World Intermedia Network · Kigali, Rwanda</p><h1>Great people.<br />Powerful stories.<br /><em>Lasting connections.</em></h1><p>Human resource solutions, strategic communication and corporate events. We help organisations build capable teams, communicate with purpose and bring people together.</p><div className="win-button-row"><Button to="/contact">Let’s build what’s next</Button><Button to="/services" secondary>Explore our expertise</Button></div></div><div className="win-hero-bottom"><div className="win-container"><span>Your people. Your message. Your next move.</span><span>HR · Communication · Events</span></div></div></section>
-    <section className="win-section win-blue"><div className="win-container"><div className="win-section-head"><div><p className="win-eyebrow">Three strengths. One partner.</p><h2>Built around people.<br />Designed for progress.</h2></div><p>World Intermedia Network connects people expertise with creative communication. Work with us on one priority, or bring our capabilities together around a wider brief.</p></div><div className="win-service-cards">{services.map((s, i) => { const Icon = icons[i]; return <Link to={s.path} key={s.key} className="win-service-card"><div className="win-card-photo"><Photo name={s.image} alt={s.imageAlt}/></div><div className="win-card-body"><div className="win-card-label"><Icon size={22}/><span>0{i + 1}</span></div><h3>{s.label}</h3><p>{s.key === 'hr' ? 'Recruitment, HR administration and development that help your people and your organisation grow.' : s.key === 'communication' ? 'Strategy, storytelling and media production that connect your message with the people who matter.' : 'Purposeful conferences, launches and corporate experiences, planned from concept to coordination.'}</p><span className="win-link-arrow">Explore {s.label.toLowerCase()}<ArrowUpRight size={20}/></span></div></Link>; })}</div></div></section>
-    <section className="win-section win-light"><div className="win-container win-story-grid"><div className="win-story-photo"><Photo name="team" alt="Illustrative creative and HR professionals discussing a plan"/><div className="win-story-badge"><strong>People<br />at the centre.</strong><span>Purpose in the work.</span></div></div><div><p className="win-eyebrow">Meet World Intermedia Network</p><h2>Different disciplines.<br />A shared purpose.</h2><p>Behind every organisation are people with ideas, ambitions and stories worth sharing. Our work brings those elements together: the capabilities of a team, the clarity of a message and the experience of a shared moment.</p><p>Based in Kigali, Rwanda, World Intermedia Network offers human resource consulting, communication and event management. We approach each assignment by listening carefully, defining the work clearly and shaping delivery around your priorities.</p><ul className="win-check-list">{['A practical understanding of your brief', 'Connected HR, communication and event expertise', 'A clear scope and collaborative working process'].map(x => <li key={x}><Check size={18}/>{x}</li>)}</ul><Button to="/about">Get to know WIN</Button></div></div></section>
-    <section className="win-image-band"><Photo name="community" alt="Illustrative community learning session in Rwanda" className="win-cover"/><div className="win-band-overlay"/><div className="win-container"><p className="win-eyebrow">Communication that starts with understanding</p><h2>The right message.<br />The right audience.<br /><em>A meaningful connection.</em></h2><p>From a brand story to a public-interest campaign, effective communication begins with the people you want to reach. We help translate ideas into accessible content, visual stories and materials for real-world use.</p><Button to="/communication-services">Discover our communication services</Button></div></section>
-    <section className="win-section win-navy"><div className="win-container"><div className="win-section-head"><div><p className="win-eyebrow">Working together</p><h2>Clarity from the<br />first conversation.</h2></div><p>A good partnership gives everyone a clear view of the goal, the work and the next step. Our approach makes room for your expertise as well as ours.</p></div><div className="win-process">{[['Listen', 'We start with your organisation, your audience and what you want to achieve.'], ['Shape', 'We define the scope, approach, timeline and deliverables together.'], ['Create', 'We bring the right people and capabilities into the agreed work.'], ['Refine', 'We review feedback and prepare the next steps with you.']].map(([title, text], i) => <div key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{text}</p></div>)}</div></div></section>
-    <FAQ items={[{ q: 'What does World Intermedia Network do?', a: 'World Intermedia Network is a human resource and communication firm in Kigali, Rwanda. Our services include HR consulting and recruitment, communication strategy and media production, Communication for Development, and corporate event management.' }, { q: 'Can we combine more than one service?', a: 'Yes. A brief can connect several capabilities, such as an employee development event with video production, or a communication campaign with a launch event. We define the scope and responsibilities with you before starting.' }, { q: 'How do we start working with you?', a: 'Contact us with a short description of your organisation, the support you need and your preferred timeline. We will discuss the brief and the information needed to shape an appropriate proposal.' }]}/><CTA />
-    </>;
+  return <>
+    <section className="win-page-hero win-refresh-hero">
+      <div className="win-container win-hero-grid">
+        <div>
+          <p className="win-eyebrow">World Intermedia Network · Kigali, Rwanda</p>
+          <h1>Great people.<br />Powerful stories.<br /><em>Lasting connections.</em></h1>
+          <p className="win-lead">Hire and support the right people. Tell a story your audience understands. Bring people together at an event worth attending.</p>
+          <div className="win-button-row">
+            <Button to="/contact">Tell us what you need</Button>
+            <Button to="/projects" secondary>See our work</Button>
+          </div>
+        </div>
+        <div className="win-hero-photo"><Photo name="collaboration" alt="Colleagues working together around a table" priority /></div>
+      </div>
+    </section>
+
+    <section className="win-section win-light win-refresh-services" aria-labelledby="win-home-services">
+      <div className="win-container">
+        <div className="win-section-head">
+          <div><p className="win-eyebrow">What we do</p><h2 id="win-home-services">What are you working on?</h2></div>
+          <p>Start with one service, or bring us a brief that spans more than one.</p>
+        </div>
+        <div className="win-service-cards">
+          {services.map((service, i) => {
+            const Icon = icons[i];
+            return <Link to={service.path} key={service.key} className="win-refresh-service">
+              <Icon size={24} aria-hidden="true" />
+              <h3>{service.label}</h3>
+              <p>{serviceCopy[service.key]}</p>
+              <span>Explore this service <ArrowUpRight size={17} aria-hidden="true" /></span>
+            </Link>;
+          })}
+        </div>
+      </div>
+    </section>
+
+    <section className="win-section win-blue win-refresh-work" aria-labelledby="win-home-work">
+      <div className="win-container">
+        <div className="win-section-head">
+          <div><p className="win-eyebrow">Selected work</p><h2 id="win-home-work">From the brief to the real world.</h2></div>
+          <p>A public information campaign, a documentary series and a summit. See what WIN did for each assignment.</p>
+        </div>
+        <div className="win-project-grid">
+          {featured.map(project => <Link to={`/projects/${project.id}`} key={project.id} className="win-project-card">
+            <div className="win-card-body">
+              <p className="win-project-client">{project.client}</p>
+              <h3>{project.title}</h3>
+              <p>{project.shortDesc}</p>
+              <span className="win-link-arrow">View project <ArrowUpRight size={18} aria-hidden="true" /></span>
+            </div>
+          </Link>)}
+        </div>
+        <div className="win-button-row"><Button to="/projects" secondary>View all projects</Button></div>
+      </div>
+    </section>
+
+    <section className="win-section win-light">
+      <div className="win-container win-story-grid">
+        <div className="win-story-photo"><Photo name="team" alt="Professionals discussing a plan at a meeting table" /></div>
+        <div>
+          <p className="win-eyebrow">About WIN</p>
+          <h2>One Kigali team. Three ways to help.</h2>
+          <p>World Intermedia Network brings HR consulting, communication and event management together. You can work with us on a single vacancy, a campaign or a conference. If your brief needs more than one discipline, we’ll define how they fit together before work starts.</p>
+          <p>Start with what you want to achieve and when you need it. We’ll talk through the scope, responsibilities and deliverables with you.</p>
+          <Link className="win-text-link" to="/about">Get to know WIN <ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
+      </div>
+    </section>
+
+    <FAQ items={[
+      { q: 'Can I hire WIN for just one service?', a: 'Yes. You can bring us a single vacancy, a communication assignment or an event brief. We’ll discuss what you need before agreeing the scope.' },
+      { q: 'Can you handle communication and production for the same event?', a: 'Yes. We can discuss a combined brief for event planning, media coverage and the materials you need before or after the event.' },
+      { q: 'What should I include in my first enquiry?', a: 'Tell us a little about your organisation, what you need and your preferred timeline. Please keep sensitive employee or personal records out of your initial enquiry.' },
+    ]} />
+    <CTA title="What do you need help with?" text="Tell us what you’re planning, who it’s for and when you need it." />
+  </>;
 }

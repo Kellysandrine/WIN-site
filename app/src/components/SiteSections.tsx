@@ -13,13 +13,27 @@ export function Button({ to, children, secondary = false }: {
     children: ReactNode;
     secondary?: boolean;
 }) { return <Link to={to} className={`win-button ${secondary ? 'win-button-outline' : ''}`}>{children}<ArrowUpRight size={18} aria-hidden="true"/></Link>; }
-export function PageHero({ eyebrow, title, intro, image, alt }: {
-    eyebrow: string;
+export function PageHero({ eyebrow, title, intro, image, alt, action = 'contact' }: {
+    eyebrow?: string;
     title: string;
     intro?: string;
     image: string;
     alt: string;
-}) { return <section className="win-page-hero"><div className="win-container win-hero-grid"><div><p className="win-eyebrow">{eyebrow}</p><h1>{title}</h1>{intro && <p className="win-lead">{intro}</p>}<Button to="/contact">Let’s talk about your project</Button></div><div className="win-hero-photo"><Photo name={image} alt={alt} priority/><span className="win-photo-tag">People. Stories. Possibilities.</span></div></div></section>; }
+    action?: 'contact' | 'form' | 'none';
+}) {
+    return <section className="win-page-hero win-inner-hero win-light">
+      <div className="win-container win-hero-grid">
+        <div className="win-inner-hero-copy">
+          {eyebrow && <p className="win-eyebrow">{eyebrow}</p>}
+          <h1>{title}</h1>
+          {intro && <p className="win-lead">{intro}</p>}
+          {action === 'contact' && <Button to="/contact">Let’s talk about your project</Button>}
+          {action === 'form' && <a className="win-button" href="#contact-form">Send an enquiry <ArrowUpRight size={18} aria-hidden="true"/></a>}
+        </div>
+        <div className="win-hero-photo"><Photo name={image} alt={alt} priority/></div>
+      </div>
+    </section>;
+}
 export function CTA({ title = 'Let’s move your next idea forward.', text = 'Tell us what you want to achieve. We’ll help you explore the people, communication or event support that fits your brief.' }: {
     title?: string;
     text?: string;

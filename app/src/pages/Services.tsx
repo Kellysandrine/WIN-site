@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { services } from '../content/services';
-import { Photo, CTA } from '../components/SiteSections';
+import { PageHero, Photo, CTA } from '../components/SiteSections';
 
 const summaries = {
   hr: 'Recruit, develop and support your team.',
@@ -11,17 +11,7 @@ const summaries = {
 
 export default function Services() {
   return <>
-    <section className="win-page-hero win-services-overview-hero">
-      <div className="win-container win-hero-grid win-services-hero">
-        <div>
-          <h1>Our Services</h1>
-          <p className="win-lead">Build your team, reach your audience or bring an event to life.</p>
-        </div>
-        <div className="win-hero-photo">
-          <Photo name="team" alt="Illustrative team discussing a shared project" priority/>
-        </div>
-      </div>
-    </section>
+    <PageHero title="Our Services" intro="Build your team, reach your audience or bring an event to life." image="team" alt="Illustrative team discussing a shared project" action="none"/>
     <section className="win-section win-navy">
       <div className="win-container win-service-cards win-services-compact">
         {services.map(s => <Link className="win-service-card" to={s.path} key={s.key} aria-label={s.label}>

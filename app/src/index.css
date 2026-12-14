@@ -27,3 +27,17 @@
 
 /* Supplied transparent WIN footer logo. */
 .win-footer-logo{display:block;width:232px;max-width:100%}.win-footer-logo img{display:block;width:100%;height:auto}.win-footer-grid>div>a.win-footer-logo{display:block;margin-bottom:0}
+
+/* Homepage refresh: keep the public site palette and existing responsive grids. */
+.win-refresh-hero{background:var(--win-navy)}
+.win-refresh-hero .win-hero-photo{height:auto;aspect-ratio:5/4;border:1px solid #ffffff24}
+.win-refresh-hero .win-hero-photo>img{object-position:50% 45%}
+.win-refresh-services .win-section-head,.win-refresh-work .win-section-head{align-items:end}
+.win-refresh-service{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:30px;border:1px solid #dbe2f0;border-radius:8px;background:#fff;transition:border-color .2s,transform .2s}
+.win-refresh-service:hover{border-color:var(--win-blue);transform:translateY(-3px)}
+.win-refresh-service>svg,.win-refresh-service>span{color:var(--win-blue)}
+.win-refresh-service>span{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px;font-size:.83rem;font-weight:650}
+.win-refresh-service:focus-visible{outline-color:var(--win-blue)}
+.win-refresh-work .win-project-card{background:var(--win-navy);border-color:#ffffff58}
+.win-refresh-work .win-project-card:hover{border-color:var(--win-orange)}
+@media(max-width:767px){.win-refresh-hero .win-hero-photo{aspect-ratio:16/10}.win-refresh-work .win-project-grid{grid-template-columns:1fr}.win-refresh-service{padding:24px}}

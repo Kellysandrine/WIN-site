@@ -138,3 +138,11 @@
 .win-services-compact .win-card-body{flex:1;display:flex;flex-direction:column;padding:clamp(20px,2.7vw,32px)}
 .win-services-compact h2{font-size:clamp(1.25rem,2vw,1.75rem);letter-spacing:-.035em;margin-bottom:12px}
 .win-services-compact .win-link-arrow{margin-top:auto;padding-top:12px}
+
+/* High contrast on branded cards and a single two-panel services layout. */
+.win-about-story .win-vision-mission article.win-blue p{color:#fff}
+.win-concept-support{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:13px}
+.win-concept-support li{padding-top:13px;border-top:1px solid #ffffff25}
+.win-concept-support h4{margin:0 0 4px;font-weight:650}
+.win-communication-panel .win-concept-support p{font-size:.86rem;color:#e2e6f0}
+.win-concept-card{align-content:start}

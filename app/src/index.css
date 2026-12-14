@@ -118,3 +118,14 @@
 @media(max-width:850px){.win-about-story,.win-communication-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.win-values-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.win-communication-more{grid-template-columns:1fr;gap:12px}.win-vision-mission{gap:10px}}
 @media(max-width:359px){.win-vision-mission{grid-template-columns:1fr}}
+
+/* Compact partner strip, with wrapping pills on narrow screens. */
+.win-partners{padding-block:clamp(45px,5vw,74px)}
+.win-partners h2{font-size:clamp(1.9rem,3.2vw,3rem);margin-bottom:9px}
+.win-partners .win-container>p{font-size:.9rem}
+.win-partners .win-partner-grid{gap:10px 12px;margin-top:32px}
+.win-partners .win-partner-grid li{padding:8px 15px;font-size:.86rem}
+@media(max-width:767px){
+  .win-partners .win-partner-grid{margin-top:24px;gap:8px}
+  .win-partners .win-partner-grid li{padding:7px 12px;font-size:.8rem}
+}

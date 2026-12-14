@@ -103,3 +103,5 @@
 .win-communication-band .win-communication-panel>header p{margin:0}
 .win-communication-band .win-communication-card{background:none;border:0;border-radius:0;padding:0;align-content:start}
 .win-communication-band .win-communication-grid{column-gap:clamp(24px,5vw,74px);row-gap:30px}
+
+.win-story-grid:has(.win-story-badge)>div>p+.win-button{margin-top:24px}

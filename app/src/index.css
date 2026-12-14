@@ -89,3 +89,11 @@
 @media(max-width:600px){.win-vision-mission{gap:10px}}
 
 .win-communication-panel p{color:#e2e6f0}
+
+/* Homepage reasons: six compact cards in the existing WIN palette. */
+.win-why h2{text-align:center;font-size:clamp(1.9rem,3.2vw,3rem)}
+.win-why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:32px 0 0;padding:0;list-style:none}
+.win-why-grid li{display:grid;justify-items:center;align-content:center;min-height:136px;padding:20px 12px;text-align:center;border:1px solid #ffffff25;background:#ffffff08;border-radius:14px}
+.win-why-grid h3{font-size:1rem;margin-top:12px}
+.win-why-grid p{font-size:.86rem;color:#e2e6f0;margin-top:3px}
+@media(max-width:767px){.win-why-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}

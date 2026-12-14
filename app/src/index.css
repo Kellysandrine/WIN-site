@@ -81,3 +81,40 @@
   .win-layout-process .win-process>div:nth-child(3){border-left:0}
   .win-layout-story .win-story-photo{order:0}
 }
+
+/* Reference layouts: the existing WIN colors, images and page routes stay intact. */
+.win-home-content h1 br{display:block}
+.win-home-content h1 em::before{content:none}
+.win-about-story{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(28px,5vw,76px)}
+.win-about-story h2,.win-about-values h2,.win-communication-panel h2{font-size:clamp(1.9rem,3.2vw,3rem)}
+.win-about-story h2{color:var(--win-blue);margin-bottom:22px}
+.win-vision-mission{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.win-vision-mission article{border:1px solid #e4e8ef;border-radius:14px;padding:clamp(18px,2.3vw,32px);background:#fff}
+.win-vision-mission article.win-blue{background:var(--win-blue);border-color:var(--win-blue);color:#fff}
+.win-vision-mission h3,.win-values-grid h3{margin:14px 0 8px}
+.win-layout-icon{width:44px;height:44px;display:inline-grid;place-items:center;border-radius:12px;color:var(--win-orange);background:var(--win-blue)}
+.win-vision-mission .win-blue .win-layout-icon{background:var(--win-orange);color:var(--win-navy)}
+.win-vision-mission p{font-size:.9rem}
+.win-about-values h2,.win-communication-panel>header{text-align:center}
+.win-values-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:32px 0 0;padding:0;list-style:none}
+.win-values-grid li,.win-communication-card,.win-production-list li{border:1px solid #ffffff25;background:#ffffff08;border-radius:14px}
+.win-values-grid li{display:grid;justify-items:center;align-content:center;min-height:112px;padding:12px;text-align:center}
+.win-values-grid h3{font-size:1rem;margin-bottom:0}
+.win-communication-panel{color:var(--win-light);border-radius:20px;padding:clamp(22px,4vw,58px)}
+.win-communication-panel>header p{margin-top:10px;color:#e2e6f0}
+.win-communication-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.win-communication-card{padding:clamp(20px,3vw,38px)}
+.win-concept-card{display:grid;align-content:center;gap:18px}
+.win-communication-card h3{font-size:clamp(1.24rem,2vw,1.7rem)}
+.win-production-list,.win-communication-more{margin:18px 0 0;padding:0;list-style:none}
+.win-production-list{display:grid;gap:9px}
+.win-production-list li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:12px;padding:12px 14px}
+.win-production-list svg{margin-top:2px;color:var(--win-orange)}
+.win-production-list h4{margin:0;font-weight:650}
+.win-production-list p,.win-communication-more p{font-size:.86rem;color:#e2e6f0}
+.win-communication-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.win-communication-more li{border-top:1px solid #ffffff25;padding:15px 0 0}
+.win-communication-more h3{font-size:1rem}
+@media(max-width:850px){.win-about-story,.win-communication-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.win-values-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.win-communication-more{grid-template-columns:1fr;gap:12px}.win-vision-mission{gap:10px}}
+@media(max-width:359px){.win-vision-mission{grid-template-columns:1fr}}

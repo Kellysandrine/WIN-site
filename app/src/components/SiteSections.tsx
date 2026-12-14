@@ -16,10 +16,10 @@ export function Button({ to, children, secondary = false }: {
 export function PageHero({ eyebrow, title, intro, image, alt }: {
     eyebrow: string;
     title: string;
-    intro: string;
+    intro?: string;
     image: string;
     alt: string;
-}) { return <section className="win-page-hero"><div className="win-container win-hero-grid"><div><p className="win-eyebrow">{eyebrow}</p><h1>{title}</h1><p className="win-lead">{intro}</p><Button to="/contact">Let’s talk about your project</Button></div><div className="win-hero-photo"><Photo name={image} alt={alt} priority/><span className="win-photo-tag">People. Stories. Possibilities.</span></div></div></section>; }
+}) { return <section className="win-page-hero"><div className="win-container win-hero-grid"><div><p className="win-eyebrow">{eyebrow}</p><h1>{title}</h1>{intro && <p className="win-lead">{intro}</p>}<Button to="/contact">Let’s talk about your project</Button></div><div className="win-hero-photo"><Photo name={image} alt={alt} priority/><span className="win-photo-tag">People. Stories. Possibilities.</span></div></div></section>; }
 export function CTA({ title = 'Let’s move your next idea forward.', text = 'Tell us what you want to achieve. We’ll help you explore the people, communication or event support that fits your brief.' }: {
     title?: string;
     text?: string;

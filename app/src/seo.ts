@@ -1,6 +1,6 @@
 import { projects } from './data/projects';
 import { services } from './content/services';
-export const origin = 'https://winhumancapital.com';
+export const origin = 'https://www.winhumancapital.com';
 export function metadata(path: string) {
     const service = services.find(s => s.path === path);
     const project = projects.find(p => path === `/projects/${p.id}`);

@@ -97,3 +97,9 @@
 .win-why-grid h3{font-size:1rem;margin-top:12px}
 .win-why-grid p{font-size:.86rem;color:#e2e6f0;margin-top:3px}
 @media(max-width:767px){.win-why-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
+/* Make Communication a full-width brand band, not an inset outer card. */
+.win-communication-band .win-communication-panel{border-radius:0;padding:0}
+.win-communication-band .win-communication-panel>header p{margin:0}
+.win-communication-band .win-communication-card{background:none;border:0;border-radius:0;padding:0;align-content:start}
+.win-communication-band .win-communication-grid{column-gap:clamp(24px,5vw,74px);row-gap:30px}

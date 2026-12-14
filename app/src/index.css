@@ -105,3 +105,12 @@
 .win-communication-band .win-communication-grid{column-gap:clamp(24px,5vw,74px);row-gap:30px}
 
 .win-story-grid:has(.win-story-badge)>div>p+.win-button{margin-top:24px}
+
+
+/* Approved WIN alignment and section spacing. */
+.win-brief-note{padding:20px;margin-top:24px;border:1px solid #cdd4df;border-radius:8px}
+.win-brief-note ul{display:grid;gap:8px;padding:0;margin:12px 0 0;line-height:1.55}
+.win-brief-note li{display:grid;grid-template-columns:17px minmax(0,1fr);gap:8px;align-items:start}
+.win-brief-note li svg{margin-top:2px;color:var(--win-blue)}
+.win-footer-logo img{transform:translateX(-12.5%)}
+.win-partners+.win-light{background:#fff;border-top:1px solid #e4e8ef}

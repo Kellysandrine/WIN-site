@@ -27,3 +27,65 @@
 
 /* Supplied transparent WIN footer logo. */
 .win-footer-logo{display:block;width:232px;max-width:100%}.win-footer-logo img{display:block;width:100%;height:auto}.win-footer-grid>div>a.win-footer-logo{display:block;margin-bottom:0}
+
+
+/* Approved WIN sections, scoped to keep the production layout unchanged. */
+.win-about-story{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(28px,5vw,76px)}
+.win-about-story h2,.win-communication-panel h2{font-size:clamp(1.9rem,3.2vw,3rem)}
+.win-about-story h2{color:var(--win-blue);margin-bottom:22px}
+.win-vision-mission{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.win-vision-mission article{border:1px solid #e4e8ef;border-radius:14px;padding:clamp(18px,2.3vw,32px);background:#fff}
+.win-vision-mission article.win-blue{background:var(--win-blue);border-color:var(--win-blue);color:#fff}
+.win-vision-mission h3{margin:14px 0 8px}
+.win-layout-icon{width:44px;height:44px;display:inline-grid;place-items:center;border-radius:12px;color:var(--win-orange);background:var(--win-blue)}
+.win-vision-mission .win-blue .win-layout-icon{background:var(--win-orange);color:var(--win-navy)}
+.win-vision-mission p{font-size:.9rem}
+.win-communication-panel>header{text-align:center}
+.win-communication-card,.win-production-list li{border:1px solid #ffffff25;background:#ffffff08;border-radius:14px}
+.win-communication-panel{color:var(--win-light);border-radius:20px;padding:clamp(22px,4vw,58px)}
+.win-communication-panel>header p{margin-top:10px;color:#e2e6f0}
+.win-communication-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.win-communication-card{padding:clamp(20px,3vw,38px)}
+.win-concept-card{display:grid;align-content:center;gap:18px}
+.win-communication-card h3{font-size:clamp(1.24rem,2vw,1.7rem)}
+.win-production-list{margin:18px 0 0;padding:0;list-style:none}
+.win-production-list{display:grid;gap:9px}
+.win-production-list li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:12px;padding:12px 14px}
+.win-production-list svg{margin-top:2px;color:var(--win-orange)}
+.win-production-list h4{margin:0;font-weight:650}
+.win-production-list p p{font-size:.86rem;color:#e2e6f0}
+@media(max-width:850px){.win-about-story,.win-communication-grid{grid-template-columns:1fr}}
+@media(max-width:359px){.win-vision-mission{grid-template-columns:1fr}}
+
+/* Compact partner strip, with wrapping pills on narrow screens. */
+.win-partners{padding-block:clamp(45px,5vw,74px)}
+.win-partners h2{font-size:clamp(1.9rem,3.2vw,3rem);margin-bottom:9px}
+.win-partners .win-container>p{font-size:.9rem}
+.win-partners .win-partner-grid{gap:10px 12px;margin-top:32px}
+.win-partners .win-partner-grid li{padding:8px 15px;font-size:.86rem}
+@media(max-width:767px){
+  .win-partners .win-partner-grid{margin-top:24px;gap:8px}
+  .win-partners .win-partner-grid li{padding:7px 12px;font-size:.8rem}
+}
+
+/* Service overview: scan the three offers, then open the details you need. */
+.win-services-overview-hero{padding-block:clamp(40px,5.2vw,78px)}
+.win-services-overview-hero .win-hero-grid{gap:clamp(28px,5vw,72px)}
+.win-services-hero .win-hero-photo{height:auto;aspect-ratio:16/10}
+.win-services-hero .win-lead{margin-bottom:0}
+.win-services-compact .win-service-card{display:flex;flex-direction:column}
+.win-services-compact .win-card-photo{height:auto;aspect-ratio:16/10}
+.win-services-compact .win-card-body{flex:1;display:flex;flex-direction:column;padding:clamp(20px,2.7vw,32px)}
+.win-services-compact h2{font-size:clamp(1.25rem,2vw,1.75rem);letter-spacing:-.035em;margin-bottom:12px}
+.win-services-compact .win-link-arrow{margin-top:auto;padding-top:12px}
+
+/* High contrast on branded cards and a single two-panel services layout. */
+.win-about-story .win-vision-mission article.win-blue p{color:#fff}
+.win-concept-support{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:13px}
+.win-concept-support li{padding-top:13px;border-top:1px solid #ffffff25}
+.win-concept-support h4{margin:0 0 4px;font-weight:650}
+.win-communication-panel .win-concept-support p{font-size:.86rem;color:#e2e6f0}
+.win-concept-card{align-content:start}
+@media(max-width:600px){.win-vision-mission{gap:10px}}
+
+.win-communication-panel p{color:#e2e6f0}

@@ -120,3 +120,6 @@
 .win-scan-icon-on-blue{background:var(--win-navy)}
 .win-scan-heading{display:flex;gap:9px;align-items:flex-start}
 .win-scan-heading svg{flex:none;margin-top:2px;color:var(--win-orange)}
+
+.win-value-heading{display:flex;align-items:center;gap:12px;overflow-wrap:anywhere}
+.win-value-heading .win-scan-icon{width:36px;height:36px;margin:0}

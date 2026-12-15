@@ -1,7 +1,9 @@
 import { Link } from 'react-router';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Users, Megaphone, CalendarDays } from 'lucide-react';
 import { services } from '../content/services';
 import { Photo, CTA } from '../components/SiteSections';
+
+const serviceIcons = { hr: Users, communication: Megaphone, events: CalendarDays };
 
 const summaries = {
   hr: 'Recruit, develop and support your team.',
@@ -24,14 +26,18 @@ export default function Services() {
     </section>
     <section className="win-section win-navy">
       <div className="win-container win-service-cards win-services-compact">
-        {services.map(s => <Link className="win-service-card" to={s.path} key={s.key} aria-label={s.label}>
+        {services.map(s => {
+          const Icon = serviceIcons[s.key];
+          return <Link className="win-service-card" to={s.path} key={s.key} aria-label={s.label}>
           <div className="win-card-photo"><Photo name={s.image} alt={s.imageAlt}/></div>
           <div className="win-card-body">
+            <span className="win-scan-icon"><Icon size={21} aria-hidden="true"/></span>
             <h2>{s.label}</h2>
             <p>{summaries[s.key]}</p>
             <span className="win-link-arrow">View service <ArrowUpRight size={18} aria-hidden="true"/></span>
           </div>
-        </Link>)}
+        </Link>;
+        })}
       </div>
     </section>
     <CTA title="Not sure where to start?" text="Tell us what you’re working on."/>

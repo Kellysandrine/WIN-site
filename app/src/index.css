@@ -114,3 +114,9 @@
 .win-brief-note li svg{margin-top:2px;color:var(--win-blue)}
 .win-footer-logo img{transform:translateX(-12.5%)}
 .win-partners+.win-light{background:#fff;border-top:1px solid #e4e8ef}
+
+/* Wayfinding icons in content sections only. */
+.win-scan-icon{width:40px;height:40px;display:inline-grid;place-items:center;border-radius:9px;background:#ff8c0020;color:var(--win-orange);margin-bottom:16px;flex:none}
+.win-scan-icon-on-blue{background:var(--win-navy)}
+.win-scan-heading{display:flex;gap:9px;align-items:flex-start}
+.win-scan-heading svg{flex:none;margin-top:2px;color:var(--win-orange)}

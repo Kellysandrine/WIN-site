@@ -31,8 +31,7 @@ export default function Services() {
           return <Link className="win-service-card" to={s.path} key={s.key} aria-label={s.label}>
           <div className="win-card-photo"><Photo name={s.image} alt={s.imageAlt}/></div>
           <div className="win-card-body">
-            <span className="win-scan-icon"><Icon size={21} aria-hidden="true"/></span>
-            <h2>{s.label}</h2>
+            <h2 className="win-service-heading"><span className="win-scan-icon"><Icon size={21} aria-hidden="true"/></span>{s.label}</h2>
             <p>{summaries[s.key]}</p>
             <span className="win-link-arrow">View service <ArrowUpRight size={18} aria-hidden="true"/></span>
           </div>

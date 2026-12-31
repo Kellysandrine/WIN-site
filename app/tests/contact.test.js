@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createHandler } from '../api/contact.js';
 
-const valid = { name: 'Test Visitor', organisation: 'Example', email: 'visitor@example.com', service: 'Human resources', message: 'A test enquiry', website: '' };
+const valid = { name: 'Test Visitor', organisation: 'Example', email: 'visitor@example.com', service: 'Human Capital', message: 'A test enquiry', website: '' };
 async function submit({ body = valid, method = 'POST', origin = 'https://winhumancapital.com', env = { SMTP_USER: 'info@winhumancapital.com', SMTP_PASSWORD: 'test-only' }, failure = false, accepted = ['info@winhumancapital.com'] } = {}) {
   const sent = [];
   const res = { setHeader() {}, status(code) { this.code = code; return this; }, json(data) { this.data = data; return this; } };
@@ -41,4 +42,26 @@ test('missing credentials and SMTP failures never report success', async () => {
   assert.equal((await submit({ env: {} })).res.code, 503);
   assert.equal((await submit({ failure: true })).res.code, 502);
   assert.equal((await submit({ accepted: [] })).res.code, 502);
+});
+
+test('all current Contact form choices are accepted and forwarded once', async () => {
+  const source = readFileSync(new URL('../src/pages/Contact.tsx', import.meta.url), 'utf8');
+  const choices = [...source.matchAll(/<option>([^<]+)<\/option>/g)].map(match => match[1]);
+  assert.deepEqual(choices, ['Human Capital', 'Communication & media production', 'Corporate Event Management', 'A combination of services']);
+  for (const service of choices) {
+    const { res, sent } = await submit({ body: { ...valid, service } });
+    assert.equal(res.code, 200, service);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].subject, `Website enquiry: ${service}`);
+    assert.ok(sent[0].text.includes(`Service: ${service}\n`));
+  }
+});
+test('legacy service labels are accepted and normalized to current names', async () => {
+  for (const [previous, current] of [['Human resources', 'Human Capital'], ['Corporate events', 'Corporate Event Management']]) {
+    const { res, sent } = await submit({ body: { ...valid, service: previous } });
+    assert.equal(res.code, 200);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].subject, `Website enquiry: ${current}`);
+    assert.ok(sent[0].text.includes(`Service: ${current}\n`));
+  }
 });

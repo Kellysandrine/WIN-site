@@ -1,7 +1,15 @@
 import nodemailer from 'nodemailer';
 
 const recipient = 'info@winhumancapital.com';
-const services = new Set(['Human resources', 'Communication & media production', 'Corporate events', 'A combination of services']);
+const services = new Map([
+  ['Human Capital', 'Human Capital'],
+  ['Communication & media production', 'Communication & media production'],
+  ['Corporate Event Management', 'Corporate Event Management'],
+  ['A combination of services', 'A combination of services'],
+  // Support visitors with the previous form open in their browser.
+  ['Human resources', 'Human Capital'],
+  ['Corporate events', 'Corporate Event Management'],
+]);
 const allowedOrigins = new Set(['https://winhumancapital.com', 'https://www.winhumancapital.com']);
 
 // Dependency injection lets tests verify delivery behaviour without sending mail.
@@ -27,11 +35,12 @@ export function createHandler({ env = process.env, createTransport = nodemailer.
     if (!body || typeof body !== 'object' || Array.isArray(body)) return res.status(400).json({ ok: false });
     // Bots filling the invisible field are discarded without sending anything.
     if (body.website) return res.status(200).json({ ok: true });
-    const { name, organisation = '', email, service, message } = body;
+    const { name, organisation = '', email, service: requestedService, message } = body;
+    const service = services.get(requestedService);
     const validText = (value, max, required = true) => typeof value === 'string' && value.length <= max && (!required || value.trim().length > 0);
     if (!validText(name, 120) || !validText(organisation, 200, false) || !validText(email, 254) ||
         !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) || /[\r\n]/.test(name + email) ||
-        !services.has(service) || !validText(message, 10000)) return res.status(400).json({ ok: false });
+        !service || !validText(message, 10000)) return res.status(400).json({ ok: false });
     if (!env.SMTP_USER || !env.SMTP_PASSWORD) return res.status(503).json({ ok: false });
     const transport = createTransport({
       host: 'smtp.hostinger.com', port: 465, secure: true,
